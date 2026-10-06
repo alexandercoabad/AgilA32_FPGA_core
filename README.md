@@ -1,6 +1,6 @@
-# AgilA32 core FPGA test
+![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-![fpga](../../workflows/fpga/badge.svg) ![test](../../workflows/test/badge.svg)
+# AgilA32 core FPGA test
 
 FPGA-only per-block test of the AgilA32 RV32I core for the Tiny Tapeout FPGA breakout (Lattice iCE40UP5K).
 It is not the ASIC design; the ASIC design is in the main AgilA32 repository and does not fit this FPGA as a whole.
