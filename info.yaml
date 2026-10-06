@@ -9,7 +9,7 @@ project:
   language:     "Verilog"
   clock_hz:     2000000      # FPGA breakout clock; the core reaches about 16 MHz on the iCE40UP5K (nextpnr estimate)
 
-  tiles: "2x2"               # not used by the FPGA flow
+  tiles: "2x4"               # not used by the FPGA flow
 
   top_module:  "tt_um_agila32_core_fpga"
 
