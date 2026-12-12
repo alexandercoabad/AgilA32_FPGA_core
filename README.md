@@ -5,6 +5,14 @@
 FPGA-only per-block test of the AgilA32 RV32I core for the Tiny Tapeout FPGA breakout (Lattice iCE40UP5K).
 It is not the ASIC design; the ASIC design is in the main AgilA32 repository and does not fit this FPGA as a whole.
 
+
+
+https://github.com/user-attachments/assets/1a185abb-57ce-40a8-98bd-5e6facf1c8ff
+
+
+
+
+
 - `src/` : top level `tt_um_agila32_core_fpga.v`, the core (`rv32i_core.v`, a copy of the main repository's core with one debug output added) and `fpga_core_mem.v` (block-RAM memory holding the test program)
 - `test/` : cocotb test (`make` in `test/`)
 - `.github/workflows/fpga.yaml` : builds the FPGA bitstream on every push (download it from the workflow's artifacts)
