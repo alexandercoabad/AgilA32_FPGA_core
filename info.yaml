@@ -1,22 +1,22 @@
 # Tiny Tapeout project information
-# FPGA per-block test project: builds the AgilA32 RV32I core self-test for the Tiny Tapeout
+# FPGA demo project: builds the AgilA32 RV32I core 7-segment demo (PILIPINAS AGILA32) for the Tiny Tapeout
 # FPGA breakout (iCE40UP5K). This is NOT the ASIC design (see the main AgilA32 repository).
 project:
-  title:        "AgilA32 core FPGA test"
+  title:        "AgilA32 core FPGA 7-segment demo"
   author:       "Alexander Co Abad"
   discord:      "alexandercoabad_25756"
-  description:  "FPGA self-test of the AgilA32 RV32I core: runs an 18-check ALU and load/store program and reports pass/fail on the outputs."
+  description:  "FPGA demo: the AgilA32 RV32I core runs a program that shows PILIPINAS AGILA32 character by character on the 7-segment display."
   language:     "Verilog"
   clock_hz:     2000000      # FPGA breakout clock; the core reaches about 16 MHz on the iCE40UP5K (nextpnr estimate)
 
   tiles: "8x2"               # not used by the FPGA flow
 
-  top_module:  "tt_um_agila32_core_fpga"
+  top_module:  "tt_um_agila32_core_7seg"
 
   source_files:
-    - "tt_um_agila32_core_fpga.v"
+    - "tt_um_agila32_core_7seg.v"
     - "rv32i_core.v"
-    - "fpga_core_mem.v"
+    - "fpga_core_mem_7seg.v"
 
 pinout:
   # Inputs
@@ -30,14 +30,14 @@ pinout:
   ui[7]: ""
 
   # Outputs
-  uo[0]: "done (self-check has evaluated)"
-  uo[1]: "pass (all 18 checks correct)"
-  uo[2]: "fail (at least one check wrong)"
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: "heartbeat"
+  uo[0]: "segment a"
+  uo[1]: "segment b"
+  uo[2]: "segment c"
+  uo[3]: "segment d"
+  uo[4]: "segment e"
+  uo[5]: "segment f"
+  uo[6]: "segment g"
+  uo[7]: "dp (decimal point, off)"
 
   # Bidirectional pins
   uio[0]: ""

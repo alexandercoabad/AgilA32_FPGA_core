@@ -12,3 +12,6 @@ It is not the ASIC design; the ASIC design is in the main AgilA32 repository and
 
 Measured locally (not on hardware): RTL simulation and post-synthesis simulation pass; about 4,270 of 5,280 logic cells (80%); nextpnr estimates about 16.6 MHz maximum clock, so run it at 12 MHz or lower.
 The `gds.yaml` workflow is deliberately not included because this project is not meant for the ASIC flow.
+
+## 7-segment demo
+`tt_um_agila32_core_7seg` shows PILIPINAS AGILA32 on the demoboard's 7-segment display from the RV32I core's own program. See `HARDWARE_7SEG.md` (simulated and synthesised; hardware result to be added after it has been run on the board).
