@@ -7,9 +7,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 from asm_pineapple import Asm, words_to_bytes
 DELAY = int(sys.argv[1], 0) if len(sys.argv) > 1 else 0x0A    # delay loop count = DELAY << 12 iterations
 OUT = 0xFC; TABLE = 0x80
-SEG = {'P':0x73,'I':0x30,'L':0x38,'N':0x54,'A':0x77,'S':0x6D,'G':0x3D,'3':0x4F,'2':0x5B,' ':0x00}   # a=bit0 ... g=bit6
-TEXT = "PILIPINAS AGILA32 "      # one character per step; the blank marks the word gap and the end of the message
-tab = [SEG[c] for c in TEXT]
+# Same 16 patterns as the ASIC's PILIPINAS AGILA32 image (c/examples/pilipinas_agila.S): a=bit0 ... g=bit6, bit7=dp.
+# N is drawn as the "n" with a roof (a,b,c,e,f); the dp is lit for I, A and 2 exactly as in the simulator.
+TEXT = "PILIPINASAGILA32"
+tab = [0x73,0xB0,0x38,0xB0,0x73,0xB0,0x37,0xF7, 0x6D,0xF7,0x3D,0xB0,0x38,0xF7,0x4F,0xDB]
 END = TABLE + len(tab)
 a = Asm()
 a.ADDI(1, 0, OUT)

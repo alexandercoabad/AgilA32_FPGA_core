@@ -2,10 +2,10 @@
 
 The AgilA32 RV32I core runs a short program (tools/build_7seg.py) that writes one character at a time to an output register at address 0xFC.
 That register drives `uo_out`: bits 0-6 = segments a-g, bit 7 = dp, which is the demoboard's 7-segment display.
-Sequence (one character about 0.33 s at 2 MHz, repeating): P I L I P I N A S, blank, A G I L A 3 2, blank.
+Sequence (one character about 0.33 s at 2 MHz, repeating): P I L I P I N A S A G I L A 3 2, using the same 16 patterns as the ASIC image (N drawn as the roofed n, dp lit for I, A and 2).
 The program starts as soon as the bitstream is loaded and the project reset is released.
 
-Status: simulated (test/tb_7seg.v, Icarus Verilog: PASS, 40 steps, repeats) and synthesised for the iCE40UP5K (4,146 of 5,280 logic cells, 78 %).
+Status: simulated (test/tb_7seg.v: PASS, 40 steps, repeats) and synthesised for the iCE40UP5K (4,146 of 5,280 logic cells, 78 %).
 NOT yet run on the board: no hardware result is claimed until you have seen it on your display.
 
 Build and load (OSS CAD Suite environment, tt-support-tools in ~/tt):
